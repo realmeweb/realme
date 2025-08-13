@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - iFriendMatch</title>
+  <link rel="icon" href="./src/icon/icon.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta name="theme-color" content="#1F1F1F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./src/icon/icon.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-image: url("src/bg/bg.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      color: #dbdbdb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .container {
+      background: #000000cc;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 420px;
+      margin-top: 80px;
+      background: rgba(20, 20, 20, 0.247);
+      backdrop-filter: blur(8px);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #f7f7f7;
+      margin-bottom: 25px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: linear-gradient(337deg, rgba(19, 19, 19, 1) 0%, rgba(26, 26, 26, 1) 100%);
+      color: #ddd;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: #0084ff;
+      box-shadow: 0 0 5px #0084ff;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    button {
+      margin-top: 10px;
+      background-color: #4A90E2;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    button:hover {
+      background: #0084ff;
+      color: white;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .link a {
+      color: #0084ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    nav {
+      background: #1C1C1C;
+      background: linear-gradient(0deg, #141414 0%, #1F1F1F 100%);
+      border-bottom: 1px solid #121212;
+      display: flex;
+      align-items: center;
+      padding: 0px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 30px;
+      color: #707070;
+      padding: 10px;
+    }
+
+    .logo_area{
+      padding: 0px;
+      padding-right: 35px;
+      padding-left: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+        margin: 10px;
+      }
+    }
+
+    input:-webkit-autofill {
+  display: flex !important;
+  align-items: center !important;
+  background: #474747 !important;
+  border-radius: 8px !important;
+  border: 1px solid #363636 !important;
+  box-shadow: inset 0 8px 8px -7px rgba(0, 0, 0, 0.644) !important;
+  color: #dbdbdb !important;
+  padding: 10px 15px !important;
+  font-size: 16px !important;
+  outline: none !important;
+  width: 100% !important;
+
+  -webkit-box-shadow: 0 0 0 1000px #474747 inset !important; /* fundo */
+  -webkit-text-fill-color: #dbdbdb !important;              /* texto */
+}
+
+/* Autofill Firefox */
+input:-moz-autofill {
+  display: flex !important;
+  align-items: center !important;
+  background: #474747 !important;
+  border-radius: 8px !important;
+  border: 1px solid #363636 !important;
+  box-shadow: inset 0 8px 8px -7px rgba(0, 0, 0, 0.644) !important;
+  color: #dbdbdb !important;
+  padding: 10px 15px !important;
+  font-size: 16px !important;
+  outline: none !important;
+  width: 100% !important;
+
+  box-shadow: 0 0 0 1000px #474747 inset !important;
+  -moz-text-fill-color: #dbdbdb !important;
+}
+
+    .glass-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+    <div class="logo_area">
+      <div class="logo">RealMe</div>
+    </div>
+  </nav>
+<div class="container">
+  <h1>Login</h1>
+  <form>
+    <div>
+      <label for="usuario">Nome de Usuário</label>
+      <input type="text" id="usuario" name="usuario" placeholder="Seu nome de usuário" required />
+    </div>
+    <div>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="Sua senha" required />
+    </div>
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+<div class="glass-overlay"></div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
+  window.onload = () => {
+    console.log('DOM carregado, inicializando Firebase');
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB2N41DiH0-Wjdos19dizlWSKOlkpPuOWs",
+      authDomain: "ifriendmatch.firebaseapp.com",
+      projectId: "ifriendmatch",
+      storageBucket: "ifriendmatch.appspot.com",
+      messagingSenderId: "306331636603",
+      appId: "1:306331636603:web:c0ae0bd22501895e3de",
+      measurementId: "G-D96BEW6RC3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      console.log('Submit capturado');
+
+      const username = document.getElementById('usuario').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+
+      if (!username || !senha) {
+        alert("Preencha todos os campos");
+        return;
+      }
+
+      try {
+        const userRef = doc(db, "users", username);
+        console.log('Buscando usuário:', username);
+
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          alert("Usuário não encontrado.");
+          return;
+        }
+
+        const userData = userSnap.data();
+        console.log('Dados do usuário:', userData);
+
+        if (userData.password !== senha) {
+          alert("Senha incorreta.");
+          return;
+        }
+
+        // Salvar os dados essenciais no localStorage
+        const userToSave = {
+          username: username,
+          nome: userData.nome || "",
+          email: userData.email || "",
+          sobrenome: userData.sobrenome || "",
+          userphoto: userData.foto || ""
+        };
+
+        localStorage.setItem("usuarioLogado", JSON.stringify(userToSave));
+
+        alert("Login realizado com sucesso!");
+
+        // Redireciona para o feed
+        window.location.href = "PF.html";
+
+      } catch (error) {
+        console.error("Erro no login:", error);
+        alert("Erro ao fazer login. Tente novamente.");
+      }
+    });
+  };
+</script>
